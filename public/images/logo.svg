@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Logo GAPATRA (placeholder)">
+  <circle cx="32" cy="32" r="30" fill="#1D4C3C"/>
+  <circle cx="32" cy="32" r="26" fill="none" stroke="#e3b53c" stroke-width="2"/>
+  <path d="M32 46V26" stroke="#e3b53c" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M32 34c-6 0-9-4-9-9 6 0 9 4 9 9zm0 0c6 0 9-4 9-9-6 0-9 4-9 9z" fill="#ffffff"/>
+  <path d="M20 46h24" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

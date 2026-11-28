@@ -1,0 +1,115 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter-tight";
+@import "@fontsource-variable/jetbrains-mono";
+
+@source "../views";
+@source "../../app/Livewire";
+@source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
+
+/* Mode gelap: aktif bila <html class="dark"> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: "Inter Tight Variable", "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    /* Hijau hutan sebagai warna dominan, putih kehijauan sebagai kertas */
+    --color-ink: #0d3024;      /* hijau pekat: latar gelap & teks */
+    --color-paper: #f6faf5;
+    --color-line: #d9e5db;
+    --color-mute: #587066;
+
+    /* Palet GAPATRA: hijau utama (#1D4C3C), emas padi, merah bendera */
+    --color-leaf: #1D4C3C;
+    --color-leaf-300: #86d4ad; /* hijau muda untuk motif/teks di atas latar gelap */
+    --color-leaf-400: #43b283; /* hijau cerah untuk pita & aksen */
+    --color-gold: #e2b63d;
+    --color-flag: #d6282d;
+
+    /* Token semantik (berubah di mode gelap) */
+    --color-fg: #0d3024;       /* teks di atas permukaan terang */
+    --color-surface: #ffffff;  /* kartu, formulir, panel */
+    --color-accent: #1D4C3C;   /* teks/ikon aksen hijau */
+}
+
+@layer base {
+    [x-cloak] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body { @apply bg-paper text-fg font-sans antialiased; font-size: 1.0625rem; line-height: 1.6; }
+    ::selection { background: #e2b63d; color: #0d3024; }
+    h1, h2 { @apply font-bold; letter-spacing: -0.04em; line-height: 1.02; }
+    h3 { @apply font-bold; letter-spacing: -0.02em; line-height: 1.15; }
+    :focus-visible { outline: 2px solid #e2b63d; outline-offset: 3px; }
+
+    /* Palet mode gelap: hijau hutan sangat pekat; `ink` (bagian gelap) tetap */
+    html.dark {
+        color-scheme: dark;
+        --color-paper: #07140e;
+        --color-line: #1f3a2f;
+        --color-mute: #93aca1;
+        --color-fg: #e8f1eb;
+        --color-surface: #0e231a;
+        --color-accent: #86d4ad;
+    }
+    html.dark ::selection { background: #e2b63d; color: #0d3024; }
+    html.dark img:not([src$=".svg"]) { filter: brightness(.92); }
+}
+
+@layer components {
+    .wrap { margin-inline: auto; width: 100%; max-width: 1400px; padding-inline: 1.25rem; }
+    @media (min-width: 768px) { .wrap { padding-inline: 3rem; } }
+
+    .display { font-size: clamp(2.9rem, 9.2vw, 8.5rem); font-weight: 800; letter-spacing: -0.05em; line-height: 0.95; }
+    .h-section { font-size: clamp(2.2rem, 5vw, 4.6rem); letter-spacing: -0.045em; line-height: 1; }
+    .h-page { font-size: clamp(2.8rem, 7.5vw, 6.5rem); font-weight: 800; letter-spacing: -0.05em; line-height: 0.98; }
+    .mono { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; }
+
+    /* Tombol */
+    .btn, .btn-primary, .btn-light, .btn-ghost, .btn-outline {
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+        border-radius: 9999px; padding: 0.95rem 1.6rem; font-size: 0.9rem; font-weight: 600;
+        line-height: 1; transition: background-color .2s, color .2s, border-color .2s, transform .2s;
+    }
+    .btn-primary { @apply bg-leaf text-white hover:bg-ink; }
+    html.dark .btn-primary { background: var(--color-leaf-400); color: #0d3024; }
+    html.dark .btn-primary:hover { background: var(--color-gold); }
+    .btn-light { @apply bg-white text-ink hover:bg-gold; }
+    .btn-ghost { @apply border border-white/30 text-white hover:bg-white/10; }
+    .btn-outline { @apply border border-fg/20 text-fg hover:bg-fg hover:text-paper; }
+
+    /* Formulir */
+    .input { @apply block w-full rounded-xl border border-fg/15 bg-surface px-4 py-3 text-base text-fg placeholder:text-mute/70 focus:border-fg focus:outline-none focus:ring-4 focus:ring-fg/10; }
+    .label { @apply mb-1.5 block text-sm font-semibold text-fg; }
+    .err { @apply mt-1.5 text-xs font-medium text-flag; }
+
+    /* Isi artikel */
+    .prose-gapatra { @apply text-lg leading-relaxed text-fg/85; }
+    .prose-gapatra > * + * { margin-top: 1.25rem; }
+    .prose-gapatra h2 { @apply mt-12 text-3xl; }
+    .prose-gapatra h3 { @apply mt-8 text-2xl; }
+    .prose-gapatra a { @apply border-b-2 border-gold font-medium text-fg; }
+    .prose-gapatra ul { @apply list-disc pl-6; }
+    .prose-gapatra ol { @apply list-decimal pl-6; }
+    .prose-gapatra img { @apply my-8 h-auto max-w-full; }
+    .prose-gapatra blockquote { @apply border-l-4 border-gold pl-5 text-xl italic; }
+
+    /* Marquee */
+    .marquee-track { display: flex; width: max-content; animation: marquee 45s linear infinite; }
+    .marquee-track:hover { animation-play-state: paused; }
+}
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Animasi muncul saat di-scroll (hanya aktif bila JS berjalan) */
+.js [data-reveal] {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity .9s cubic-bezier(.2, .7, .2, 1), transform .9s cubic-bezier(.2, .7, .2, 1);
+    transition-delay: var(--d, 0ms);
+}
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+    .marquee-track { animation: none; }
+}

@@ -1,0 +1,53 @@
+name: Deploy production
+
+# Deploy hanya berjalan setelah rilis diberi tag (mis. v1.0.0) atau dipicu manual,
+# dan memakai environment "production" (aktifkan required reviewers di GitHub).
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Build aset front-end
+        run: npm ci && npm run build
+
+      - name: Kirim aset hasil build
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          port: ${{ secrets.SSH_PORT || 22 }}
+          source: public/build
+          target: ${{ secrets.APP_PATH }}
+          overwrite: true
+
+      - name: Jalankan skrip deploy di server
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          port: ${{ secrets.SSH_PORT || 22 }}
+          script: |
+            cd ${{ secrets.APP_PATH }}
+            bash deploy/deploy.sh
