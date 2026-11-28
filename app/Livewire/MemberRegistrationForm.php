@@ -9,15 +9,25 @@ use Livewire\Component;
 class MemberRegistrationForm extends Component
 {
     public string $full_name = '';
+
     public string $email = '';
+
     public string $phone = '';
+
     public string $province = '';
+
     public string $regency = '';
+
     public string $district = '';
+
     public string $village = '';
+
     public string $occupation = '';
+
     public string $farm_type = '';
+
     public string $motivation = '';
+
     public bool $consent = false;
 
     /** Honeypot: harus tetap kosong. */
