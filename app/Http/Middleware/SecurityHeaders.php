@@ -18,13 +18,25 @@ class SecurityHeaders
 
         // CATATAN: Livewire/Alpine saat ini membutuhkan 'unsafe-inline' dan 'unsafe-eval'
         // pada script-src. Perketat dengan nonce / build Alpine CSP setelah stack terpasang.
+        // Saat `npm run dev` / `composer run dev` berjalan (file public/hot ada) di lingkungan
+        // lokal, izinkan server Vite agar CSS/JS dev tidak diblokir. Tidak berlaku di production.
+        $vite = '';
+        if (app()->environment('local') && is_file(public_path('hot'))) {
+            $hot = trim((string) file_get_contents(public_path('hot')));
+            $host = parse_url($hot, PHP_URL_HOST);
+            $port = parse_url($hot, PHP_URL_PORT) ?: 5173;
+            if ($host && preg_match('/^[\w.\[\]:-]+$/', $host)) {
+                $vite = " http://{$host}:{$port} ws://{$host}:{$port}";
+            }
+        }
+
         $csp = implode('; ', [
             "default-src 'self'",
-            "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
-            "style-src 'self' 'unsafe-inline'",
+            "script-src 'self' 'unsafe-inline' 'unsafe-eval'{$vite}",
+            "style-src 'self' 'unsafe-inline'{$vite}",
             "img-src 'self' data: blob:",
-            "font-src 'self' data:",
-            "connect-src 'self'",
+            "font-src 'self' data:{$vite}",
+            "connect-src 'self'{$vite}",
             "object-src 'none'",
             "base-uri 'self'",
             "form-action 'self'",
