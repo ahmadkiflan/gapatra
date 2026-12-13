@@ -4,7 +4,7 @@ return [
     'name' => 'Gerakan Prabowo Tani Sejahtera',
     'short' => 'GAPATRA',
     'tagline' => 'Petani Kuat, Pangan Berdaulat, Rakyat Sejahtera',
-    'founded' => '20 Oktober 2026',
+    'founded' => '28 Oktober 2026',
 
     // Jalur panel admin. Ganti lewat ADMIN_PATH di .env (mis. ADMIN_PATH=kelola-x7k2)
     'admin_path' => env('ADMIN_PATH', 'admin'),
