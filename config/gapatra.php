@@ -27,7 +27,7 @@ return [
 
     'contact' => [
         'address' => 'Jl. Raya Bekasi KM 18 No. 35, Kel. Jatinegara, Kec. Cakung, Jakarta Timur, DKI Jakarta',
-        'phones' => ['0818-065646681', '0812-1990994'],
+        'phones' => ['0812-1990994', '0812-1990994'],
         'email' => 'dppgapatra@gmail.com',
     ],
 
