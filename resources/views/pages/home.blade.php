@@ -56,7 +56,7 @@
     <div class="marquee-track">
         @for ($k = 0; $k < 2; $k++)
             <div class="flex shrink-0 items-center">
-                @foreach (['Petani Kuat', 'Pangan Berdaulat', 'Rakyat Sejahtera', 'GAPATRA', 'Berdiri 20 Oktober 2026'] as $t)
+                @foreach (['Petani Kuat', 'Pangan Berdaulat', 'Rakyat Sejahtera', 'GAPATRA', 'Berdiri '.config('gapatra.founded')] as $t)
                     <span class="whitespace-nowrap px-8 text-4xl font-extrabold uppercase tracking-tight md:text-6xl">{{ $t }}</span>
                     <span class="size-3 shrink-0 rounded-full bg-ink"></span>
                 @endforeach
