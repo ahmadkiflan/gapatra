@@ -10,7 +10,7 @@ return [
     'admin_path' => env('ADMIN_PATH', 'admin'),
 
     // Nomor WhatsApp format internasional tanpa tanda +
-    'whatsapp' => '62818065646681',
+    'whatsapp' => '628121990994',
 
     'prinsip' => ['Persatuan', 'Demokrasi organisasi', 'Integritas', 'Transparansi', 'Akuntabilitas', 'Kesetaraan anggota', 'Kepatuhan terhadap hukum'],
 
@@ -27,7 +27,7 @@ return [
 
     'contact' => [
         'address' => 'Jl. Raya Bekasi KM 18 No. 35, Kel. Jatinegara, Kec. Cakung, Jakarta Timur, DKI Jakarta',
-        'phones' => ['0818-065646681', '0812-1990994'],
+        'phones' => ['0812-1990994'],
         'email' => 'dppgapatra@gmail.com',
     ],
 
